@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Ancestria – usługi genealogiczne, drzewa genealogiczne i historie rodzinne." name="description"/>
+<title>Ancestria | Genealogia i historie rodzin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --ink: #252820;
+      --muted: #6f7067;
+      --paper: #f6f3eb;
+      --paper-deep: #ebe4d5;
+      --white: #fffefa;
+      --green: #34483b;
+      --green-dark: #25362c;
+      --gold: #b18b55;
+      --line: rgba(49, 57, 47, .16);
+      --shadow: 0 18px 55px rgba(40, 42, 34, .10);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    .container { width: min(1160px, calc(100% - 44px)); margin: 0 auto; }
+    .topline { background: var(--green-dark); color: #e9e5d9; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; text-align: center; padding: 9px 16px; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(246,243,235,.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 220px; }
+    .brand-mark { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); flex: 0 0 46px; }\n    .brand-mark svg { width: 34px; height: 34px; display: block; }
+    .brand-name { font-family: var(--serif); font-size: 1.55rem; line-height: 1; font-weight: 700; }
+    .brand small { display: block; color: var(--muted); font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; margin-top: 5px; }
+    .nav-links { display: flex; align-items: center; gap: 25px; font-size: .86rem; color: #45483f; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta, .btn { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--green); background: var(--green); color: white; padding: 12px 20px; border-radius: 2px; font-size: .85rem; font-weight: 600; transition: .2s; cursor: pointer; }
+    .nav-cta:hover, .btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .language-switch { display:flex; align-items:center; gap:3px; padding:3px; border:1px solid var(--line); border-radius:3px; white-space:nowrap; }
+    .lang-btn { border:0; background:transparent; color:var(--muted); padding:6px 8px; font-size:.72rem; font-weight:700; cursor:pointer; }
+    .lang-btn.active { background:var(--green); color:white; }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; padding: 8px 12px; color: var(--ink); }
+    .hero { min-height: 650px; display: grid; align-items: center; position: relative; overflow: hidden; background: linear-gradient(90deg, rgba(29,39,31,.90), rgba(29,39,31,.66)), url("https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=2000&q=85") center/cover; color: #fff; }
+    .hero:after { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(229,210,173,.32); pointer-events: none; }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; padding: 105px 0 115px; }
+    .eyebrow { color: var(--gold); font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .22em; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.05; }
+    h1 { font-size: clamp(3.4rem, 8vw, 6.8rem); margin: 18px 0 20px; letter-spacing: -.035em; }
+    .hero p { max-width: 590px; color: rgba(255,255,255,.82); font-size: 1.08rem; margin: 0 0 30px; }
+    .hero .btn { background: var(--gold); border-color: var(--gold); color: #1e261f; }
+    .hero .btn:hover { background: #c19b64; }
+    .hero-link { margin-left: 22px; color: #fff; font-size: .88rem; border-bottom: 1px solid rgba(255,255,255,.55); padding-bottom: 4px; }
+    section { padding: 100px 0; }
+    .section-head { max-width: 680px; margin-bottom: 45px; }
+    .section-head h2 { font-size: clamp(2.5rem, 5vw, 4rem); margin: 12px 0 15px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .intro-art { min-height: 430px; position: relative; background: url("https://images.unsplash.com/photo-1455390582262-044csono?auto=format&fit=crop&w=1000&q=80") center/cover, var(--paper-deep); box-shadow: var(--shadow); }
+    .intro-art:after { content: var(--intro-art-caption, "Historia zapisana w pokoleniach"); position: absolute; bottom: -20px; right: -20px; background: var(--green); color: white; padding: 22px 28px; font-family: var(--serif); font-size: 1.5rem; max-width: 245px; }
+    .intro-copy h2 { font-size: clamp(2.5rem, 4vw, 3.8rem); margin: 12px 0 20px; }
+    .intro-copy p { color: var(--muted); }
+    .signature { font-family: var(--serif); font-style: italic; color: var(--green); font-size: 1.5rem; margin-top: 25px; }
+    .services { background: var(--white); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service-card { padding: 30px; border: 1px solid var(--line); background: var(--paper); min-height: 250px; transition: .25s; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .service-icon { color: var(--gold); font-family: var(--serif); font-size: 2.5rem; }
+    .service-card h3 { font-size: 1.7rem; margin: 12px 0; }
+    .service-card p { color: var(--muted); font-size: .92rem; margin: 0; }
+    .portfolio-grid { display: grid; grid-template-columns: 1.1fr .9fr .9fr; gap: 18px; }
+    .portfolio-item { min-height: 340px; position: relative; overflow: hidden; background: #d8cfbd; }
+    .portfolio-item img { width: 100%; height: 100%; min-height: 340px; object-fit: cover; display: block; transition: transform .5s; filter: sepia(.12); }
+    .portfolio-item:hover img { transform: scale(1.04); }
+    .portfolio-caption { position: absolute; inset: auto 0 0; padding: 45px 22px 22px; color: white; background: linear-gradient(transparent, rgba(22,28,23,.88)); }
+    .portfolio-caption h3 { font-size: 1.7rem; margin: 0 0 4px; }
+    .portfolio-caption p { font-size: .8rem; margin: 0; color: rgba(255,255,255,.8); }
+
+    .story-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 28px; }
+    .story-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-height: 205px; padding: 24px; text-align: left; color: white; background: rgba(255,255,255,.055); border: 1px solid rgba(229,210,173,.32); cursor: pointer; transition: .2s; }
+    .story-choice:hover, .story-choice.active { background: rgba(255,255,255,.13); border-color: var(--gold); transform: translateY(-3px); }
+    .choice-number { color: #d2b17b; font-size: .7rem; font-weight: 700; letter-spacing: .16em; }
+    .story-choice strong { font: 600 1.8rem/1.05 var(--serif); }
+    .story-choice > span:not(.choice-number) { color: rgba(255,255,255,.7); font-size: .82rem; }
+    .story-choice em { margin-top: auto; color: #d2b17b; font-size: .82rem; font-style: normal; }
+    .tree-tools h3 { margin: 5px 0 0; font: 600 1.9rem/1.1 var(--serif); }
+    .sample-disclaimer { margin: 16px 0 0; color: var(--muted); font-size: .78rem; text-align: center; }
+    .tree-section { background: var(--green-dark); color: white; }
+    .tree-section .section-head p { color: rgba(255,255,255,.68); }
+    .tree-panel[hidden], .story-choices[hidden] { display: none !important; }
+    .tree-panel { background: #f9f6ee; color: var(--ink); padding: 32px; overflow-x: auto; box-shadow: 0 20px 60px rgba(0,0,0,.18); }
+    .tree-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 25px; }
+    .tree-tools p { color: var(--muted); margin: 0; font-size: .85rem; }
+    .tree-tools button { background: transparent; border: 1px solid var(--green); color: var(--green); padding: 8px 13px; cursor: pointer; }
+    .tree { min-width: 660px; display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 10px 0 18px; }
+    .tree-row { display: flex; justify-content: center; gap: 22px; position: relative; width: 100%; }
+    .person { border: 1px solid #c9bda7; background: #fffefa; min-width: 150px; max-width: 190px; padding: 13px 15px; text-align: center; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,.05); transition: .2s; }
+    .person:hover, .person.active { border-color: var(--gold); background: #f3ecdc; transform: translateY(-2px); }
+    .person strong { display: block; font-family: var(--serif); font-size: 1.2rem; line-height: 1.1; }
+    .person span { display: block; color: var(--muted); font-size: .72rem; margin-top: 5px; }
+    .tree-connector { width: 1px; height: 26px; background: #b7a98f; margin: -28px 0; }
+    .person-detail { margin: 25px auto 0; max-width: 650px; padding: 18px 22px; background: #eee7d8; border-left: 3px solid var(--gold); }
+    .person-detail h3 { font-size: 1.5rem; margin: 0 0 5px; }
+    .person-detail p { margin: 0; color: #5d5d53; font-size: .9rem; }
+    .ancestry-record { width:min(100%,620px); border:1px solid #bda875; background:#fffefa; padding:22px 24px; box-shadow:0 8px 24px rgba(0,0,0,.06); }
+    .ancestry-siblings { width:min(100%,900px); display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; align-items:start; }
+    .ancestry-siblings > .ancestry-record { width:auto; min-width:0; }
+
+    .ancestry-descendants { width:max(100%,1200px); display:grid; grid-template-columns:repeat(6,minmax(150px,1fr)); gap:14px; align-items:start; }
+    .ancestry-descendants > .ancestry-record { width:auto; min-width:0; padding:14px 10px; }
+    .ancestry-descendants .ancestry-person-toggle { font-size:1rem; padding:12px 7px; }
+    .ancestry-descendant-arrows { display:block; width:max(100%,1200px); height:120px; overflow:visible; }
+    .ancestry-descendant-arrows path { fill:none; stroke:var(--gold); stroke-width:1.8; vector-effect:non-scaling-stroke; }
+    .ancestry-spouse { display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:start; margin-top:14px; }
+    @media(max-width:680px){ .ancestry-siblings{grid-template-columns:1fr;} }
+    .ancestry-couple { display:grid; grid-template-columns:1fr auto 1fr; gap:16px; align-items:start; }
+    .ancestry-person { min-width:0; text-align:center; }
+    .ancestry-person-toggle { display:block; width:100%; border:1px solid #c9bda7; background:#fffefa; color:var(--ink); padding:14px 10px; cursor:pointer; font:600 1.18rem/1.15 var(--serif); transition:.2s; }
+    .ancestry-person-toggle:hover, .ancestry-person-toggle[aria-expanded="true"] { border-color:var(--gold); background:#f3ecdc; }
+    .ancestry-person-details { margin-top:9px; padding:11px; text-align:left; background:#f1ecdf; border:1px solid #e0d6c4; }
+    .ancestry-person-details[hidden] { display:none; }
+    .ancestry-person-details p { margin:4px 0; color:var(--muted); font-size:.85rem; }
+    .ancestry-plus { color:var(--gold); font-size:1.3rem; padding-top:2px; }
+    .ancestry-note { display:block; width:100%; min-height:68px; margin-top:12px; box-sizing:border-box; padding:9px 11px; border:1px solid #ded5c5; background:#fff; color:var(--ink); font: .82rem var(--sans); resize:vertical; }
+    .tree-hint { margin:0 auto 14px; color:var(--muted); font-size:.82rem; text-align:center; }
+    .ancestry-arrow { height:42px; width:2px; background:var(--gold); position:relative; }
+    .ancestry-arrow:after { content:'▼'; position:absolute; bottom:-7px; left:50%; transform:translateX(-50%); color:var(--gold); font-size:12px; }
+    /* Łączniki są ustawione na środku konkretnej komórki osoby. */
+    .ancestry-target-arrow { height:34px; width:2px; background:var(--gold); position:relative; justify-self:center; }
+    .ancestry-target-arrow:after { content:'▼'; position:absolute; bottom:-7px; left:50%; transform:translateX(-50%); color:var(--gold); font-size:12px; }
+    .ancestry-target-single { width:min(100%,620px); padding:0 24px; box-sizing:border-box; display:grid; grid-template-columns:1fr auto 1fr; gap:16px; }
+    .ancestry-target-single .ancestry-target-arrow { grid-column:1; }
+    .ancestry-target-pair { width:min(100%,900px); display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+    .ancestry-target-pair .ancestry-target-arrow { grid-row:1; }
+    .ancestry-target-pair .ancestry-target-arrow:first-child { grid-column:1; justify-self:center; }
+    .ancestry-target-pair .ancestry-target-arrow:last-child { grid-column:2; justify-self:start; margin-left:25%; }
+    .tree-legend { margin:12px auto 22px; color:var(--muted); font-size:.82rem; text-align:center; }
+    @media(max-width:520px){ .ancestry-couple{gap:8px}.ancestry-record{padding:16px 12px}.ancestry-person strong{font-size:1rem} }
+    .story { background: var(--paper-deep); }
+    .story-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 65px; align-items: center; }
+    .story-photo { min-height: 490px; background: url("https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1000&q=85") center/cover; box-shadow: var(--shadow); }
+    .timeline { border-left: 1px solid #b9a783; padding-left: 28px; margin-top: 30px; }
+    .timeline-item { position: relative; margin: 0 0 25px; }
+    .timeline-item:before { content: ""; position: absolute; left: -34px; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--gold); border: 3px solid var(--paper-deep); }
+    .timeline-item b { color: var(--green); font-size: .8rem; letter-spacing: .08em; }
+    .timeline-item h3 { font-size: 1.45rem; margin: 3px 0; }
+    .timeline-item p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .history-note { margin-top: 28px; padding: 34px 38px; background: var(--green); color: white; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .history-note h3 { font-size: 2rem; margin: 9px 0; }
+    .history-note p { max-width: 760px; color: rgba(255,255,255,.76); margin: 0; }
+    .history-note .eyebrow { color: #d2b17b; }
+    .history-note-mark { color: #d2b17b; font-family: var(--serif); font-size: 5rem; line-height: 1; }
+    .contact { background: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; }
+    .contact-info h2 { font-size: clamp(2.5rem, 4vw, 3.8rem); margin: 12px 0 18px; }
+    .contact-info p { color: var(--muted); }
+    .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: .78rem; font-weight: 700; color: #505247; }
+    input, textarea, select { width: 100%; padding: 13px 14px; border: 1px solid #d8d2c5; background: var(--paper); color: var(--ink); outline: none; }
+    input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+    textarea { min-height: 140px; resize: vertical; }
+    .form-note { grid-column: 1/-1; font-size: .76rem; color: var(--muted); margin: 0; }
+    footer { background: #202c24; color: rgba(255,255,255,.72); padding: 35px 0; font-size: .82rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    footer strong { font-family: var(--serif); color: white; font-size: 1.3rem; }
+    .back-top { color: #d2b17b; }
+    .notice { margin-top: 12px; color: var(--green); font-size: .85rem; display: none; }
+    @media (max-width: 850px) {
+      .nav-links { display: none; position: absolute; top: 82px; left: 0; right: 0; background: var(--paper); padding: 20px 24px; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }\n      .language-switch { margin-left:auto; }
+      .intro-grid, .story-grid, .contact-grid { grid-template-columns: 1fr; gap: 42px; }
+      .intro-art { min-height: 330px; margin-right: 18px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }\n      .story-choices { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .portfolio-item:first-child { grid-column: 1/-1; }
+      .story-photo { min-height: 350px; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 30px, 1160px); }
+      section { padding: 72px 0; }
+      .hero { min-height: 590px; }
+      .hero-content { padding: 80px 0; }
+      .hero-link { display: inline-block; margin: 18px 0 0; }
+      .cards, .portfolio-grid, .contact-form { grid-template-columns: 1fr; }
+      .portfolio-item:first-child { grid-column: auto; }
+      .portfolio-item, .portfolio-item img { min-height: 300px; }
+      .tree-panel { padding: 18px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    .story-choices { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .portfolio-item:first-child { grid-column: 1/-1; }
+      .story-photo { min-height: 350px; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 30px, 1160px); }
+      section { padding: 72px 0; }
+      .hero { min-height: 590px; }
+      .hero-content { padding: 80px 0; }
+      .hero-link { display: inline-block; margin: 18px 0 0; }
+      .cards, .portfolio-grid, .contact-form { grid-template-columns: 1fr; }
+      .portfolio-item:first-child { grid-column: auto; }
+      .portfolio-item, .portfolio-item img { min-height: 300px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    .story-choices { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:0 0 28px; }
+    .story-choice { display:flex; flex-direction:column; align-items:flex-start; gap:12px; min-height:205px; padding:24px; text-align:left; color:white; background:rgba(255,255,255,.055); border:1px solid rgba(229,210,173,.32); cursor:pointer; transition:.2s; }
+    .story-choice:hover, .story-choice.active { background:rgba(255,255,255,.13); border-color:var(--gold); transform:translateY(-3px); }
+    .choice-number { color:#d2b17b; font-size:.7rem; font-weight:700; letter-spacing:.16em; }
+    .story-choice strong { font:600 1.8rem/1.05 var(--serif); }
+    .story-choice > span:not(.choice-number) { color:rgba(255,255,255,.7); font-size:.82rem; }
+    .story-choice em { margin-top:auto; color:#d2b17b; font-size:.82rem; font-style:normal; }
+    .tree-section { background:var(--green-dark); color:white; }
+    .tree-section .section-head p { color:rgba(255,255,255,.68); }
+    .tree-panel { background:#f9f6ee; color:var(--ink); padding:32px; overflow-x:auto; box-shadow:0 20px 60px rgba(0,0,0,.18); }
+    .tree-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:25px; }
+    .tree-tools h3 { margin:5px 0 0; font:600 1.9rem/1.1 var(--serif); }
+    .tree-tools p { color:var(--muted); margin:0; font-size:.85rem; }
+    .tree { min-width:660px; display:flex; flex-direction:column; align-items:center; gap:28px; padding:10px 0 18px; }
+    .tree-row { display:flex; justify-content:center; gap:22px; position:relative; width:100%; }
+    .person { border:1px solid #c9bda7; background:#fffefa; min-width:150px; max-width:190px; padding:13px 15px; text-align:center; box-shadow:0 5px 15px rgba(0,0,0,.05); }
+    .person strong { display:block; font-family:var(--serif); font-size:1.2rem; line-height:1.1; }
+    .person span { display:block; color:var(--muted); font-size:.72rem; margin-top:5px; }
+    .tree-connector { width:1px; height:26px; background:#b7a98f; margin:-28px 0; }
+    .sample-disclaimer { margin:16px 0 0; color:var(--muted); font-size:.78rem; text-align:center; }
+    @media (max-width: 800px) { .story-choices { grid-template-columns:1fr; } .tree-panel { padding:20px; } }
+
+  
+    .language-switch{display:flex;align-items:center;gap:3px;padding:3px;border:1px solid var(--line);border-radius:3px;white-space:nowrap}
+    .lang-btn{border:0;background:transparent;color:var(--muted);padding:6px 8px;font-size:.72rem;font-weight:700;cursor:pointer}
+    .lang-btn.active{background:var(--green);color:#fff}
+</style>
+</head>
+<body>
+<div class="topline">Odkrywaj korzenie. Ocalaj rodzinne opowieści.</div>
+<header>
+<div class="container nav">
+<a aria-label="Ancestria – strona główna" class="brand" href="#start">
+<span aria-hidden="true" class="brand-mark">
+<svg aria-label="Symbol drzewa genealogicznego" role="img" viewbox="0 0 48 48">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+<path d="M24 31V17M24 22L15 14M24 22L33 14M24 17L20 9M24 17L29 8"></path>
+<path d="M15 14c-3-1-5 1-5 4 3 1 5 0 5-4ZM33 14c3-1 5 1 5 4-3 1-5 0-5-4ZM20 9c-3-2-5 0-5 3 3 1 5 0 5-3ZM29 8c3-2 5 0 5 3-3 1-5 0-5-3Z"></path>
+<path d="M24 31c-4 0-5 4-9 5M24 31c4 0 5 4 9 5M24 31v7M15 36l-3 3M33 36l3 3"></path>
+</g>
+</svg>
+</span>
+<span><span class="brand-name">Ancestria</span><small>Genealogia i historie rodzin</small></span>
+</a>
+<nav class="nav-links" id="navLinks">
+<a href="#o-mnie">O mnie</a><a href="#uslugi">Usługi</a><a href="#drzewo">Odkryte historie</a><a href="#ciekawostki">Ciekawostki</a><a href="#kontakt">Kontakt</a>
+</nav>
+<div aria-label="Wybór języka" class="language-switch">
+<button aria-pressed="true" class="lang-btn active" data-lang="pl" type="button">PL</button>
+<button aria-pressed="false" class="lang-btn" data-lang="en" type="button">EN</button>
+</div>
+<a class="nav-cta" href="#kontakt">Porozmawiajmy</a>
+<button aria-expanded="false" aria-label="Otwórz menu" class="menu-toggle" id="menuToggle">Menu ☰</button>
+</div>
+</header>
+<main>
+<section class="hero" id="start">
+<div class="container">
+<div class="hero-content">
+<div class="eyebrow">Każda rodzina ma swoją opowieść</div>
+<h1>Odkryj historię,<br/>która jest Twoja.</h1>
+<p>Pomagam odnajdywać rodzinne korzenie, odczytywać ślady pozostawione w archiwach i układać pojedyncze historie w opowieść o kolejnych pokoleniach.</p>
+</div>
+</div>
+</section>
+<section id="o-mnie">
+<div class="container intro-grid">
+<div aria-label="Stare rodzinne dokumenty i archiwalia" class="intro-art" role="img"></div>
+<div class="intro-copy">
+<div class="eyebrow">O idei projektu</div>
+<h2>Przeszłość nie znika. Zostawia ślady.</h2>
+<p>Genealogia to coś więcej niż daty i nazwiska. To próba poznania ludzi, ich codzienności, wyborów, miejsc, w których żyli, oraz wydarzeń, które ukształtowały kolejne pokolenia.</p>
+<p>Na tej stronie znajdziesz informacje o moich usługach, przykłady pracy badawczej oraz historię mojej rodziny. Chcę pokazywać nie tylko efekt poszukiwań, ale również drogę, która prowadzi do odkrycia.</p>
+<div class="signature">Ancestria</div>
+</div>
+</div>
+</section>
+<section class="services" id="uslugi">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">W czym mogę pomóc</div>
+<h2>Twoja historia zasługuje na odkrycie.</h2>
+<p>Każde zlecenie zaczyna się od rozmowy i ustalenia, co już wiadomo, a czego chcemy się dowiedzieć.</p>
+</div>
+<div class="cards">
+<article class="service-card"><div class="service-icon">01</div><h3>Poszukiwania przodków</h3><p>Docieranie do informacji o wcześniejszych pokoleniach na podstawie aktów stanu cywilnego, ksiąg parafialnych i innych źródeł.</p></article>
+<article class="service-card"><div class="service-icon">02</div><h3>Drzewa genealogiczne</h3><p>Porządkowanie danych rodzinnych i przygotowanie czytelnego drzewa – od prostego schematu po rozbudowane opracowanie.</p></article>
+<article class="service-card"><div class="service-icon">03</div><h3>Historie rodzinne</h3><p>Łączenie dokumentów, fotografii, wspomnień i kontekstu historycznego w opowieść o losach rodziny.</p></article>
+<article class="service-card"><div class="service-icon">04</div><h3>Badania archiwalne</h3><p>Wyszukiwanie i analiza materiałów w archiwach, bibliotekach, zasobach cyfrowych oraz dostępnych bazach genealogicznych.</p></article>
+<article class="service-card"><div class="service-icon">05</div><h3>Odczytywanie dokumentów</h3><p>Pomoc w interpretacji dawnych zapisów, metryk i dokumentów – z uwzględnieniem ograniczeń czytelności źródeł.</p></article>
+<article class="service-card"><div class="service-icon">06</div><h3>Rodzinne archiwum</h3><p>Porządkowanie informacji i materiałów, aby rodzinne pamiątki i ustalenia mogły zostać zachowane dla kolejnych pokoleń.</p></article>
+</div>
+</div>
+</section>
+
+<section class="tree-section" id="drzewo">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">Moje drzewo</div>
+<h2>Odkryj trzy rodzinne historie.</h2>
+<p>Każda rodzina ma własną opowieść. Wybierz jedną z przykładowych historii, aby zobaczyć jej drzewo genealogiczne i poznać wybrane osoby.</p>
+</div>
+<div aria-label="Wybierz historię rodzinną" class="story-choices" role="group">
+<button class="story-choice active" data-story="nowak" type="button">
+<span class="choice-number">01 / HISTORIA</span>
+<strong>Chwalikowie i rody skoligacone</strong>
+<span>Rody Chwalików, Rojków, Kapciaków, Korblów i Obcowskich</span>
+<em>Zobacz historię →</em>
+</button>
+<button class="story-choice" data-story="wisniewscy" type="button">
+<span class="choice-number">02 / HISTORIA</span>
+<strong>Rodzina Wiśniewskich</strong>
+<span>Losy rodziny na przestrzeni lat · 3 pokolenia</span>
+<em>Zobacz historię →</em>
+</button>
+<button class="story-choice" data-story="zielinscy" type="button">
+<span class="choice-number">03 / HISTORIA</span>
+<strong>Rodzina Zielińskich</strong>
+<span>Historia, migracje i rodzinne wspomnienia · 4 pokolenia</span>
+<em>Zobacz historię →</em>
+</button>
+</div>
+<div style="text-align:center;margin-top:24px">
+<a class="btn" href="chwalikowie_pelne_drzewo.html" target="_blank" rel="noopener">Otwórz pełne drzewo Chwalików →</a>
+</div>
+</div>
+</section>
+<section class="services" id="ciekawostki">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">Historie, które warto ocalić</div>
+<h2>Miejsca, ludzie i wydarzenia.</h2>
+<p>Nie tylko własne korzenie tworzą historię. W tej części będę przybliżać niezwykłe miejsca, zapomniane wydarzenia i losy ludzi, których życie pozostawiło ślad w przeszłości.</p>
+</div>
+<div class="cards">
+<a class="service-card article-card" href="artykul-obcowski.html" style="display:block;color:inherit;text-decoration:none">
+<div class="service-icon">01</div>
+<h3>Człowiek, który zostawił Polskę za oceanem</h3>
+<p>Historia Michała Obcowskiego – emigracja do Ameryki, życie w Pensylwanii i poszukiwania, które po latach pozwoliły odtworzyć jego losy.</p>
+<span style="display:inline-block;margin-top:18px;color:var(--gold);font-weight:700;font-size:.85rem">Czytaj artykuł →</span>
+</a>
+<article class="service-card">
+<div class="service-icon">02</div>
+<h3>Losy niezwykłych ludzi</h3>
+<p>Biografie osób znanych i zapomnianych – ich codzienność, dokonania, wybory oraz wpływ na lokalną i rodzinną historię.</p>
+</article>
+<article class="service-card">
+<div class="service-icon">03</div>
+<h3>Wydarzenia z przeszłości</h3>
+<p>Ciekawostki i opowieści o wydarzeniach, które zmieniały życie mieszkańców, rodzin i całych regionów.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="contact" id="kontakt">
+<div class="container contact-grid">
+<div class="contact-info">
+<div class="eyebrow">Skontaktuj się</div>
+<h2>Od czego zaczyna się Twoja historia?</h2>
+<p>Napisz, co wiesz o swoich przodkach i czego chciałbyś się dowiedzieć. Wspólnie ustalimy możliwy zakres poszukiwań.</p>
+<p><strong>E-mail:</strong> <a href="mailto:matchwalik@interia.pl" style="color:var(--muted)">matchwalik@interia.pl</a><br/><strong>Obszar badań:</strong> uzupełnij region lub obszar poszukiwań</p>
+</div>
+<form class="contact-form" action="https://formsubmit.co/matchwalik@interia.pl" method="POST">
+  <input type="hidden" name="_subject" value="Nowe zapytanie ze strony Ancestria">
+  <input type="hidden" name="_captcha" value="false">
+
+<input name="form-name" type="hidden" value="zapytania"/><p hidden=""><label>Nie wypełniaj tego pola: <input name="bot-field"/></label></p>
+<div class="field"><label for="name">Imię i nazwisko</label><input id="name" name="name" placeholder="Twoje imię i nazwisko" required=""/></div>
+<div class="field"><label for="email">Adres e-mail</label><input id="email" name="email" placeholder="adres@email.pl" required="" type="email"/></div>
+<div class="field full"><label for="topic">Czego dotyczy zapytanie?</label><select id="topic" name="topic"><option>Poszukiwanie przodków</option><option>Drzewo genealogiczne</option><option>Historia rodziny</option><option>Odczytanie dokumentów</option><option>Inne</option></select></div>
+<div class="field full"><label for="message">Wiadomość</label><textarea id="message" name="message" placeholder="Napisz kilka słów o swojej rodzinie i celu poszukiwań..." required=""></textarea></div>
+<p class="form-note" id="formNote">Wypełnij formularz, a wiadomość trafi do Ancestrii na adres matchwalik@interia.pl.</p>
+<div class="field full"><button class="btn" type="submit">Wyślij zapytanie</button><div class="notice" id="formNotice" role="status"></div></div>
+</form>
+</div>
+</section>
+</main>
+<footer>
+<div class="container footer-inner">
+<div><strong>Ancestria</strong><br/>Genealogia i historie rodzin</div>
+<div>© <span id="year"></span> Ancestria. Wszelkie prawa zastrzeżone.</div>
+<a class="back-top" href="#start">Wróć na górę ↑</a>
+</div>
+</footer>
+<script>
+    // Wysyłka formularza przez Netlify Forms.
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+        const notice = document.getElementById('formNotice');
+        const lang = document.documentElement.lang || 'pl';
+        submitButton.disabled = true;
+        submitButton.textContent = lang === 'en' ? 'Sending…' : 'Wysyłanie…';
+        const payload = new URLSearchParams(new FormData(contactForm));
+        try {
+          const response = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: payload.toString()
+          });
+          if (!response.ok) throw new Error('Form submission failed');
+          notice.textContent = lang === 'en'
+            ? 'Thank you! Your enquiry has been sent.'
+            : 'Dziękuję! Twoje zapytanie zostało wysłane.';
+          contactForm.reset();
+        } catch (error) {
+          notice.textContent = lang === 'en'
+            ? 'The message could not be sent. Please email matchwalik@interia.pl directly.'
+            : 'Nie udało się wysłać wiadomości. Napisz bezpośrednio na matchwalik@interia.pl.';
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = lang === 'en' ? 'Send enquiry' : 'Wyślij zapytanie';
+        }
+      });
+    }
+
+    // Menu mobilne
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const opened = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(opened));
+      menuToggle.textContent = opened ? 'Zamknij ×' : 'Menu ☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = 'Menu ☰';
+    }));
+
+
+    // Przełączanie pomiędzy trzema przykładowymi historiami rodzinnymi.
+    const sampleStories = {
+      nowak: { title:'Chwalikowie i rody skoligacone', intro:'Historia rodzin Chwalików i rodów z nimi skoligaconych.', rows:[[['Anna Nowak','1928–2004 · prababcia'],['Jan Nowak','1925–1998 · pradziadek']],[['Maria Nowak','1952– · babcia'],['Piotr Nowak','1949–2012 · dziadek']],[['Tomasz Nowak','1978– · rodzic']],[['Aleksander Nowak','2005– · współczesność']]] },
+      wisniewscy: { title:'Rodzina Wiśniewskich', intro:'Historia rodziny przedstawiona na przestrzeni trzech pokoleń.', rows:[[['Helena Wiśniewska','1931–2010 · babcia'],['Stanisław Wiśniewski','1927–1995 · dziadek']],[['Barbara Wiśniewska','1956– · córka'],['Marek Wiśniewski','1954– · syn']],[['Karolina Wiśniewska','1982– · współczesność']]] },
+      zielinscy: { title:'Rodzina Zielińskich', intro:'Przykładowa opowieść o czterech pokoleniach i rodzinnych migracjach.', rows:[[['Józefa Zielińska','1919–1990 · prababcia'],['Antoni Zieliński','1916–1982 · pradziadek']],[['Irena Zielińska','1945– · babcia'],['Władysław Zieliński','1942–2001 · dziadek']],[['Andrzej Zieliński','1968– · rodzic']],[['Natalia Zielińska','1996– · współczesność']]] }
+    };
+    const storyButtons = [...document.querySelectorAll('.story-choice')];
+    storyButtons.forEach(button => button.addEventListener('click', () => {
+      if (button.dataset.story === 'nowak') {
+        window.location.href = 'chwalikowie_pelne_drzewo.html';
+      } else {
+        storyButtons.forEach(item => item.classList.toggle('active', item === button));
+      }
+    }));
+
+
+
+  </script>
+<script>
+(function(){
+ const translations = {"Genealogia i historie rodzin": "Genealogy and family histories", "O mnie": "About me", "Usługi": "Services", "Odkryte historie": "Discovered stories", "Moja rodzina": "My family", "Ciekawostki": "Interesting facts", "Kontakt": "Contact", "Porozmawiajmy": "Let's talk", "Odkryj historię,": "Discover the story,", "która jest Twoja.": "that is yours.", "Pomagam odnajdywać rodzinne korzenie, odczytywać ślady pozostawione w archiwach i układać pojedyncze historie w opowieść o kolejnych pokoleniach.": "I help people discover their family roots, interpret archival records, and bring individual stories together into the story of generations.", "Przeszłość nie znika. Zostawia ślady.": "The past never disappears. It leaves traces.", "Genealogia to coś więcej niż daty i nazwiska. To próba poznania ludzi, ich codzienności, wyborów, miejsc, w których żyli, oraz wydarzeń, które ukształtowały kolejne pokolenia.": "Genealogy is about more than dates and names. It is an attempt to understand people, their everyday lives, choices, the places where they lived, and the events that shaped generations.", "Na tej stronie znajdziesz informacje o moich usługach, przykłady pracy badawczej oraz historię mojej rodziny. Chcę pokazywać nie tylko efekt poszukiwań, ale również drogę, która prowadzi do odkrycia.": "Here you will find information about my services, examples of research, and my family history. I want to show not only the results of the research, but also the journey that leads to each discovery.", "Twoja historia zasługuje na odkrycie.": "Your story deserves to be discovered.", "Każde zlecenie zaczyna się od rozmowy i ustalenia, co już wiadomo, a czego chcemy się dowiedzieć.": "Every project begins with a conversation to establish what is already known and what we would like to discover.", "Poszukiwania przodków": "Ancestral research", "Docieranie do informacji o wcześniejszych pokoleniach na podstawie aktów stanu cywilnego, ksiąg parafialnych i innych źródeł.": "Researching earlier generations using civil records, parish registers, and other sources.", "Drzewa genealogiczne": "Family trees", "Porządkowanie danych rodzinnych i przygotowanie czytelnego drzewa – od prostego schematu po rozbudowane opracowanie.": "Organising family information and creating a clear family tree, from a simple chart to a detailed study.", "Historie rodzinne": "Family histories", "Łączenie dokumentów, fotografii, wspomnień i kontekstu historycznego w opowieść o losach rodziny.": "Bringing documents, photographs, memories, and historical context together into a story of a family's past.", "Badania archiwalne": "Archival research", "Wyszukiwanie i analiza materiałów w archiwach, bibliotekach, zasobach cyfrowych oraz dostępnych bazach genealogicznych.": "Finding and analysing materials in archives, libraries, digital collections, and genealogical databases.", "Odczytywanie dokumentów": "Reading historical documents", "Pomoc w interpretacji dawnych zapisów, metryk i dokumentów – z uwzględnieniem ograniczeń czytelności źródeł.": "Help interpreting historical handwriting, vital records, and documents, taking the legibility of sources into account.", "Rodzinne archiwum": "Family archive", "Porządkowanie informacji i materiałów, aby rodzinne pamiątki i ustalenia mogły zostać zachowane dla kolejnych pokoleń.": "Organising information and materials so family keepsakes and research findings can be preserved for future generations.", "Historie rodów zapisane w drzewach.": "Family histories told through family trees.", "Każde drzewo genealogiczne opowiada wyjątkową historię. Poznaj przykładowe opracowania rodzinne i zobacz, jak pojedyncze dokumenty układają się w historię kolejnych pokoleń.": "Every family tree tells a unique story. Explore sample family projects and see how individual documents come together to tell the story of generations.", "Historia rodu": "Family history", "Przykładowe drzewo rodu · miejsce na opis": "Sample family tree · space for a description", "Rodzinne fotografie": "Family photographs", "Fotografie i rodzinne powiązania": "Photographs and family connections", "Ślady w archiwach": "Traces in the archives", "Źródła wykorzystane w badaniach": "Sources used in the research", "Odkryj trzy rodzinne historie.": "Discover three family stories.", "Każda rodzina ma własną opowieść. Wybierz jedną z przykładowych historii, aby zobaczyć jej drzewo genealogiczne i poznać wybrane osoby.": "Every family has its own story. Choose one of the sample stories to explore its family tree and meet selected family members.", "Zobacz historię →": "Explore the story →", "Rody Chwalików, Rojków, Kapciaków, Korblów i Obcowskich": "The Chwalik, Rojek, Kapciak, Korbl, and Obcowski families", "Losy rodziny na przestrzeni lat · 3 pokolenia": "A family's story across the years · 3 generations", "Historia, migracje i rodzinne wspomnienia · 4 pokolenia": "History, migrations, and family memories · 4 generations", "Wybrana historia": "Selected story", "Chwalikowie i rody skoligacone": "The Chwalik family and related families", "Historia rodzin Chwalików i rodów z nimi skoligaconych.": "The history of the Chwalik family and its related families.", "Anna Nowak 1928–2004 · prababcia": "Anna Nowak 1928–2004 · great-grandmother", "Jan Nowak 1925–1998 · pradziadek": "Jan Nowak 1925–1998 · great-grandfather", "Maria Nowak 1952– · babcia": "Maria Nowak 1952– · grandmother", "Piotr Nowak 1949–2012 · dziadek": "Piotr Nowak 1949–2012 · grandfather", "Tomasz Nowak 1978– · rodzic": "Tomasz Nowak 1978– · parent", "Aleksander Nowak 2005– · współczesność": "Aleksander Nowak 2005– · present day", "Przykładowe dane i nazwiska są fikcyjne. Każda prezentacja może zawierać opis osób, fotografie, dokumenty i źródła.": "Sample data and names are fictional. Each presentation may include biographies, photographs, documents, and sources.", "Historia mojej rodziny.": "My family history.", "Tutaj opowiesz o własnym rodzie. Możesz dodać nazwiska, miejscowości, rodzinne legendy, fotografie, skany dokumentów i historie konkretnych osób. Warto oddzielać potwierdzone fakty od przekazów rodzinnych.": "This is where you can tell your own family's story. Add names, places, family legends, photographs, scanned documents, and stories about specific people. It is worth distinguishing confirmed facts from family accounts.", "Najstarsze znane pokolenie": "The earliest known generation", "Wpisz imiona, nazwiska, przybliżone daty oraz miejscowości, w których żyli najstarsi znani przodkowie.": "Enter the names, approximate dates, and places where your earliest known ancestors lived.", "Losy rodziny": "The family's journey", "Opisz przeprowadzki, zawody, ważne wydarzenia i okoliczności, które wpłynęły na losy rodziny.": "Describe moves, occupations, important events, and circumstances that shaped your family's story.", "Pamięć, którą przekazujemy": "The memories we pass on", "Dodaj wspomnienia bliskich i wyjaśnij, dlaczego postanowiłeś zachować historię rodziny.": "Add memories from relatives and explain why you decided to preserve your family's history.", "Miejsca, ludzie i wydarzenia.": "Places, people, and events.", "Nie tylko własne korzenie tworzą historię. W tej części będę przybliżać niezwykłe miejsca, zapomniane wydarzenia i losy ludzi, których życie pozostawiło ślad w przeszłości.": "Our own roots are not the only part of history. This section will explore remarkable places, forgotten events, and the lives of people who left their mark on the past.", "Opowieści o miejscach": "Stories of places", "Historie miast, wsi, dzielnic, dawnych majątków i budynków. Jak wyglądały kiedyś i jakie tajemnice kryją ich dzieje?": "Stories of towns, villages, neighbourhoods, historic estates, and buildings. What did they look like in the past, and what secrets do their histories hold?", "Losy niezwykłych ludzi": "Remarkable lives", "Biografie osób znanych i zapomnianych – ich codzienność, dokonania, wybory oraz wpływ na lokalną i rodzinną historię.": "Biographies of well-known and forgotten people: their daily lives, achievements, choices, and influence on local and family history.", "Wydarzenia z przeszłości": "Events from the past", "Ciekawostki i opowieści o wydarzeniach, które zmieniały życie mieszkańców, rodzin i całych regionów.": "Facts and stories about events that changed the lives of residents, families, and entire regions.", "Kącik historyczny": "History corner", "Każde miejsce ma swoją opowieść.": "Every place has a story.", "W tym miejscu będą pojawiać się kolejne artykuły, krótkie historie, archiwalne fotografie i ciekawostki. Możesz tu publikować zarówno własne odkrycia, jak i opowieści oparte na źródłach historycznych.": "New articles, short stories, archival photographs, and interesting facts will appear here. You can share your own discoveries as well as stories based on historical sources.", "Od czego zaczyna się Twoja historia?": "Where does your story begin?", "Napisz, co wiesz o swoich przodkach i czego chciałbyś się dowiedzieć. Wspólnie ustalimy możliwy zakres poszukiwań.": "Tell me what you know about your ancestors and what you would like to discover. Together, we will define the scope of the research.", "E-mail:": "Email:", "Obszar badań:": "Research area:", "uzupełnij-adres@email.pl": "add-your-email@email.com", "uzupełnij region lub obszar poszukiwań": "add a region or research area", "Imię i nazwisko": "Full name", "Adres e-mail": "Email address", "Czego dotyczy zapytanie?": "What is your enquiry about?", "Poszukiwanie przodków": "Ancestral research", "Historia rodziny": "Family history", "Odczytanie dokumentów": "Document transcription", "Inne": "Other", "Wiadomość": "Message", "Napisz kilka słów o swojej rodzinie i celu poszukiwań...": "Tell me a little about your family and the purpose of your research...", "Formularz otworzy program pocztowy z przygotowaną wiadomością. Przed publikacją strony wpisz swój prawidłowy adres e-mail.": "The form will open your email app with a prepared message. Enter your correct email address before publishing the website.", "Przygotuj wiadomość": "Prepare message", "Wróć na górę ↑": "Back to top ↑", "ODKRYWAJ KORZENIE. OCALAJ RODZINNE OPOWIEŚCI.": "DISCOVER YOUR ROOTS. PRESERVE YOUR FAMILY STORIES."};
+
+ Object.assign(translations, {
+ "Człowiek, który zostawił Polskę za oceanem":"The Man Who Crossed the Ocean",
+ "Historia Michała Obcowskiego – emigracja do Ameryki, życie w Pensylwanii i poszukiwania, które po latach pozwoliły odtworzyć jego losy.":"The story of Michał Obcowski—his emigration to America, life in Pennsylvania, and the research that helped reconstruct his life.",
+ "Czytaj artykuł →":"Read the article →",
+ "Otwórz pełne drzewo Chwalików →":"Open the full Chwalik family tree →",
+
+ "Odkrywaj korzenie. Ocalaj rodzinne opowieści.":"Discover your roots. Preserve your family stories.",
+ "Każda rodzina ma swoją opowieść":"Every family has a story",
+ "O idei projektu":"About the project",
+ "W czym mogę pomóc":"How I can help",
+ "Każde drzewo genealogiczne opowiada wyjątkową historię. Poznaj przykładowe opracowania rodzinne i zobacz, jak pojedyncze dokumenty układają się w historię kolejnych pokoleń.":"Every family tree tells a unique story. Explore sample family projects and see how individual documents come together to tell the story of generations.",
+ "Historia rodu":"Family history",
+ "Przykładowe drzewo rodu · miejsce na opis":"Sample family tree · space for a description",
+ "Rodzinne fotografie":"Family photographs",
+ "Fotografie i rodzinne powiązania":"Photographs and family connections",
+ "Ślady w archiwach":"Traces in the archives",
+ "Źródła wykorzystane w badaniach":"Sources used in the research",
+ "Odkryj trzy rodzinne historie.":"Discover three family stories.",
+ "Każda rodzina ma własną opowieść. Wybierz jedną z przykładowych historii, aby zobaczyć jej drzewo genealogiczne i poznać wybrane osoby.":"Every family has its own story. Choose one of the sample stories to explore its family tree and meet selected family members.",
+ "Zobacz historię →":"Explore the story →",
+ "Losy rodziny na przestrzeni lat · 3 pokolenia":"A family's story across the years · 3 generations",
+ "Historia, migracje i rodzinne wspomnienia · 4 pokolenia":"History, migrations, and family memories · 4 generations",
+ "Wybrana historia":"Selected story",
+ "Historia rodzin Chwalików i rodów z nimi skoligaconych.":"The history of the Chwalik family and its related families.",
+ "Przykładowe dane i nazwiska są fikcyjne. Każda prezentacja może zawierać opis osób, fotografie, dokumenty i źródła.":"Sample data and names are fictional. Each presentation may include biographies, photographs, documents, and sources.",
+ "Historia mojej rodziny.":"My family history.",
+ "Tutaj opowiesz o własnym rodzie. Możesz dodać nazwiska, miejscowości, rodzinne legendy, fotografie, skany dokumentów i historie konkretnych osób. Warto oddzielać potwierdzone fakty od przekazów rodzinnych.":"This is where you can tell your own family's story. Add names, places, family legends, photographs, scanned documents, and stories about specific people. It is worth distinguishing confirmed facts from family accounts.",
+ "POCZĄTEK OPOWIEŚCI":"THE BEGINNING OF THE STORY",
+ "WSPÓŁCZESNOŚĆ":"THE PRESENT DAY",
+ "Historie, które warto ocalić":"Stories worth preserving",
+ "Nie tylko własne korzenie tworzą historię. W tej części będę przybliżać niezwykłe miejsca, zapomniane wydarzenia i losy ludzi, których życie pozostawiło ślad w przeszłości.":"Our own roots are not the only part of history. This section will explore remarkable places, forgotten events, and the lives of people who left their mark on the past.",
+ "01":"01","02":"02","03":"03",
+ "Wypełnij formularz, a wiadomość trafi do Ancestrii na adres matchwalik@interia.pl.":"Complete the form and your enquiry will be sent to Ancestria at matchwalik@interia.pl.",
+ "Wyślij zapytanie":"Send enquiry",
+ "Twoje imię i nazwisko":"Your full name",
+ "adres@email.pl":"email@example.com",
+ "Drzewo genealogiczne":"Family tree",
+ "Poszukiwanie przodków":"Ancestral research",
+ "Napisz kilka słów o swojej rodzinie i celu poszukiwań...":"Tell me a little about your family and the purpose of your research...",
+ "Menu ☰":"Menu ☰",
+ "Historia zapisana w pokoleniach":"A story passed down through generations",
+ "Stare rodzinne dokumenty i archiwalia":"Old family documents and archival records",
+ "Otwórz menu":"Open menu",
+ "Moje drzewo":"My family tree",
+ "Odkryj trzy rodzinne historie.":"Discover three family stories.",
+ "Każda rodzina ma własną opowieść. Wybierz jedną z przykładowych historii, aby zobaczyć jej drzewo genealogiczne i poznać wybrane osoby.":"Every family has its own story. Choose one of the family stories to explore its genealogy.",
+ "Wybierz historię rodzinną":"Choose a family story",
+ "01 / HISTORIA":"01 / FAMILY STORY",
+ "02 / HISTORIA":"02 / FAMILY STORY",
+ "03 / HISTORIA":"03 / FAMILY STORY",
+ "Chwalikowie i rody skoligacone":"The Chwalik family and related families",
+ "Rody Chwalików, Rojków, Kapciaków, Korblów i Obcowskich":"The Chwalik, Rojek, Kapciak, Korbl and Obcowski families",
+ "Zobacz historię →":"Explore the story →",
+ "Rodzina Wiśniewskich":"The Wiśniewski family",
+ "Losy rodziny na przestrzeni lat · 3 pokolenia":"The family's story through the years · 3 generations",
+ "Rodzina Zielińskich":"The Zieliński family",
+ "Historia, migracje i rodzinne wspomnienia · 4 pokolenia":"History, migrations and family memories · 4 generations"
+ });
+ const originalText = new Map();
+ const originalAttrs = new Map();
+ const buttons = [...document.querySelectorAll('.lang-btn')];
+ function collect(){
+   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+   let node;
+   while((node=walker.nextNode())){
+     if(!originalText.has(node)) originalText.set(node,node.nodeValue);
+   }
+   document.querySelectorAll('input,textarea,button,a,[aria-label],[title],[placeholder]').forEach(el=>{
+     ['placeholder','aria-label','title','alt'].forEach(attr=>{
+       if(el.hasAttribute(attr)){
+         let saved=originalAttrs.get(el); if(!saved){saved={};originalAttrs.set(el,saved)}
+         if(!(attr in saved)) saved[attr]=el.getAttribute(attr);
+       }
+     });
+   });
+ }
+ function setLang(lang){
+   const en=lang==='en';
+   collect();
+   for(const [node,original] of textEntries()){
+     const key=original.trim();
+     if(translations[key]){
+       const lead=(original.match(/^\s*/)||[''])[0];
+       const trail=(original.match(/\s*$/)||[''])[0];
+       node.nodeValue=lead+(en?translations[key]:key)+trail;
+     }
+   }
+   for(const [el,attrs] of attrEntries()){
+     for(const [attr,original] of Object.entries(attrs)){
+       if(translations[original]) el.setAttribute(attr,en?translations[original]:original);
+     }
+   }
+   buttons.forEach(b=>{const active=b.dataset.lang===lang;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+   document.documentElement.lang=lang;
+   document.documentElement.style.setProperty('--intro-art-caption',en?'"A story passed down through generations"':'"Historia zapisana w pokoleniach"');
+   document.title=en?'Ancestria | Genealogy and family histories':'Ancestria | Genealogia i historie rodzin';
+   const desc=document.querySelector('meta[name="description"]');
+   if(desc) desc.content=en?'Ancestria – genealogy services, family trees and family histories.':'Ancestria – usługi genealogiczne, drzewa genealogiczne i historie rodzinne.';
+   try{localStorage.setItem('ancestria-language',lang)}catch(e){}
+ }
+ function textEntries(){return [...originalText.entries()]}
+ function attrEntries(){return [...originalAttrs.entries()]}
+ buttons.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();setLang(b.dataset.lang)}));
+ let lang='pl';try{lang=localStorage.getItem('ancestria-language')||'pl'}catch(e){}
+ setLang(lang);
+})();</script>
+</body>
+</html>
