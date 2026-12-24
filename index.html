@@ -239,6 +239,13 @@
     .language-switch{display:flex;align-items:center;gap:3px;padding:3px;border:1px solid var(--line);border-radius:3px;white-space:nowrap}
     .lang-btn{border:0;background:transparent;color:var(--muted);padding:6px 8px;font-size:.72rem;font-weight:700;cursor:pointer}
     .lang-btn.active{background:var(--green);color:#fff}
+
+
+/* Kafelki prowadzące do pełnych materiałów */
+.story-choice, .article-card { text-decoration: none; }
+.article-card { display: flex; flex-direction: column; color: inherit; }
+.article-card h3 { color: inherit; }
+.article-link { margin-top: auto; padding-top: 12px; color: var(--gold); font-weight: 700; font-size: .85rem; }
 </style>
 </head>
 <body>
@@ -316,24 +323,24 @@
 <p>Każda rodzina ma własną opowieść. Wybierz jedną z przykładowych historii, aby zobaczyć jej drzewo genealogiczne i poznać wybrane osoby.</p>
 </div>
 <div aria-label="Wybierz historię rodzinną" class="story-choices" role="group">
-<button class="story-choice active" data-story="nowak" type="button">
+<a class="story-choice" href="drzewa/chwalikowie.html">
 <span class="choice-number">01 / HISTORIA</span>
 <strong>Chwalikowie i rody skoligacone</strong>
 <span>Rody Chwalików, Rojków, Kapciaków, Korblów i Obcowskich</span>
-<em>Zobacz historię →</em>
-</button>
-<button class="story-choice" data-story="wisniewscy" type="button">
+<em>Otwórz drzewo →</em>
+</a>
+<a class="story-choice" href="drzewa/helena_januszewska.html">
 <span class="choice-number">02 / HISTORIA</span>
 <strong>Tablica przodków Heleny Januszewskiej</strong>
 <span>Pacanów, Beszowa, Szczebrzusz i inne</span>
-<em>Zobacz historię →</em>
-</button>
-<button class="story-choice" data-story="zielinscy" type="button">
+<em>Otwórz drzewo →</em>
+</a>
+<a class="story-choice" href="drzewa/kowalczykowscy.html">
 <span class="choice-number">03 / HISTORIA</span>
 <strong>Wywód przodków z linią wiodącą Kowalczykowskich</strong>
 <span>Od najstarszych zapisów po współczesność</span>
-<em>Zobacz historię →</em>
-</button>
+<em>Otwórz drzewo →</em>
+</a>
 </div></div>
 </section>
 <section class="services" id="ciekawostki">
@@ -344,21 +351,24 @@
 <p>Nie tylko własne korzenie tworzą historię. W tej części będę przybliżać niezwykłe miejsca, zapomniane wydarzenia i losy ludzi, których życie pozostawiło ślad w przeszłości.</p>
 </div>
 <div class="cards">
-<article class="service-card">
+<a class="service-card article-card" href="artykuly/czlowiek-za-oceanem.html">
 <div class="service-icon">01</div>
 <h3>Człowiek, który zostawił Polskę za oceanem</h3>
-<p>Historie miast, wsi, dzielnic, dawnych majątków i budynków. Jak wyglądały kiedyś i jakie tajemnice kryją ich dzieje?</p>
-</article>
-<article class="service-card">
+<p>Historia Michała Obcowskiego i jego drogi z Polski do Stanów Zjednoczonych.</p>
+<span class="article-link">Czytaj artykuł →</span>
+</a>
+<a class="service-card article-card" href="artykuly/wywod-przodkow-heleny-gornicz.html">
 <div class="service-icon">02</div>
 <h3>Wywód przodków dla Heleny z d. Górnicz</h3>
-<p>Biografie osób znanych i zapomnianych – ich codzienność, dokonania, wybory oraz wpływ na lokalną i rodzinną historię.</p>
-</article>
-<article class="service-card">
+<p>Opracowanie genealogiczne oparte na aktach i zapisach z Pacanowa, Beszowa i okolic.</p>
+<span class="article-link">Czytaj artykuł →</span>
+</a>
+<a class="service-card article-card" href="artykuly/zaginiony-swiat-huty-pieniackiej.html">
 <div class="service-icon">03</div>
 <h3>Zaginiony świat Huty Pieniackiej. Historia wsi i rodu Kowalczykowskich</h3>
-<p>Ciekawostki i opowieści o wydarzeniach, które zmieniały życie mieszkańców, rodzin i całych regionów.</p>
-</article>
+<p>Historia dawnej wsi i jednej z gałęzi rodu Kowalczykowskich.</p>
+<span class="article-link">Czytaj artykuł →</span>
+</a>
 </div>
 </div>
 </section>
@@ -439,26 +449,8 @@
       menuToggle.setAttribute('aria-expanded', 'false');
       menuToggle.textContent = 'Menu ☰';
     }));
-
-
-    // Przełączanie pomiędzy trzema przykładowymi historiami rodzinnymi.
-    const sampleStories = {
-      nowak: { title:'Chwalikowie i rody skoligacone', intro:'Historia rodzin Chwalików i rodów z nimi skoligaconych.', rows:[[['Anna Nowak','1928–2004 · prababcia'],['Jan Nowak','1925–1998 · pradziadek']],[['Maria Nowak','1952– · babcia'],['Piotr Nowak','1949–2012 · dziadek']],[['Tomasz Nowak','1978– · rodzic']],[['Aleksander Nowak','2005– · współczesność']]] },
-      wisniewscy: { title:'Rodzina Wiśniewskich', intro:'Historia rodziny przedstawiona na przestrzeni trzech pokoleń.', rows:[[['Helena Wiśniewska','1931–2010 · babcia'],['Stanisław Wiśniewski','1927–1995 · dziadek']],[['Barbara Wiśniewska','1956– · córka'],['Marek Wiśniewski','1954– · syn']],[['Karolina Wiśniewska','1982– · współczesność']]] },
-      zielinscy: { title:'Rodzina Zielińskich', intro:'Przykładowa opowieść o czterech pokoleniach i rodzinnych migracjach.', rows:[[['Józefa Zielińska','1919–1990 · prababcia'],['Antoni Zieliński','1916–1982 · pradziadek']],[['Irena Zielińska','1945– · babcia'],['Władysław Zieliński','1942–2001 · dziadek']],[['Andrzej Zieliński','1968– · rodzic']],[['Natalia Zielińska','1996– · współczesność']]] }
-    };
-    const storyButtons = [...document.querySelectorAll('.story-choice')];
-    storyButtons.forEach(button => button.addEventListener('click', () => {
-      if (button.dataset.story === 'nowak') {
-        window.location.href = 'chwalikowie_pelne_drzewo.html';
-      } else {
-        storyButtons.forEach(item => item.classList.toggle('active', item === button));
-      }
-    }));
-
-
-
-  </script>
+    // Kafelki drzew prowadzą bezpośrednio do osobnych plików HTML.
+</script>
 <script>
 (function(){
  const translations = {"Genealogia i historie rodzin": "Genealogy and family histories", "O mnie": "About me", "Usługi": "Services", "Odkryte historie": "Discovered stories", "Moja rodzina": "My family", "Ciekawostki": "Interesting facts", "Kontakt": "Contact", "Porozmawiajmy": "Let's talk", "Odkryj historię,": "Discover the story,", "która jest Twoja.": "that is yours.", "Pomagam odnajdywać rodzinne korzenie, odczytywać ślady pozostawione w archiwach i układać pojedyncze historie w opowieść o kolejnych pokoleniach.": "I help people discover their family roots, interpret archival records, and bring individual stories together into the story of generations.", "Przeszłość nie znika. Zostawia ślady.": "The past never disappears. It leaves traces.", "Genealogia to coś więcej niż daty i nazwiska. To próba poznania ludzi, ich codzienności, wyborów, miejsc, w których żyli, oraz wydarzeń, które ukształtowały kolejne pokolenia.": "Genealogy is about more than dates and names. It is an attempt to understand people, their everyday lives, choices, the places where they lived, and the events that shaped generations.", "Na tej stronie znajdziesz informacje o moich usługach, przykłady pracy badawczej oraz historię mojej rodziny. Chcę pokazywać nie tylko efekt poszukiwań, ale również drogę, która prowadzi do odkrycia.": "Here you will find information about my services, examples of research, and my family history. I want to show not only the results of the research, but also the journey that leads to each discovery.", "Twoja historia zasługuje na odkrycie.": "Your story deserves to be discovered.", "Każde zlecenie zaczyna się od rozmowy i ustalenia, co już wiadomo, a czego chcemy się dowiedzieć.": "Every project begins with a conversation to establish what is already known and what we would like to discover.", "Poszukiwania przodków": "Ancestral research", "Docieranie do informacji o wcześniejszych pokoleniach na podstawie aktów stanu cywilnego, ksiąg parafialnych i innych źródeł.": "Researching earlier generations using civil records, parish registers, and other sources.", "Drzewa genealogiczne": "Family trees", "Porządkowanie danych rodzinnych i przygotowanie czytelnego drzewa – od prostego schematu po rozbudowane opracowanie.": "Organising family information and creating a clear family tree, from a simple chart to a detailed study.", "Historie rodzinne": "Family histories", "Łączenie dokumentów, fotografii, wspomnień i kontekstu historycznego w opowieść o losach rodziny.": "Bringing documents, photographs, memories, and historical context together into a story of a family's past.", "Badania archiwalne": "Archival research", "Wyszukiwanie i analiza materiałów w archiwach, bibliotekach, zasobach cyfrowych oraz dostępnych bazach genealogicznych.": "Finding and analysing materials in archives, libraries, digital collections, and genealogical databases.", "Odczytywanie dokumentów": "Reading historical documents", "Pomoc w interpretacji dawnych zapisów, metryk i dokumentów – z uwzględnieniem ograniczeń czytelności źródeł.": "Help interpreting historical handwriting, vital records, and documents, taking the legibility of sources into account.", "Rodzinne archiwum": "Family archive", "Porządkowanie informacji i materiałów, aby rodzinne pamiątki i ustalenia mogły zostać zachowane dla kolejnych pokoleń.": "Organising information and materials so family keepsakes and research findings can be preserved for future generations.", "Historie rodów zapisane w drzewach.": "Family histories told through family trees.", "Każde drzewo genealogiczne opowiada wyjątkową historię. Poznaj przykładowe opracowania rodzinne i zobacz, jak pojedyncze dokumenty układają się w historię kolejnych pokoleń.": "Every family tree tells a unique story. Explore sample family projects and see how individual documents come together to tell the story of generations.", "Historia rodu": "Family history", "Przykładowe drzewo rodu · miejsce na opis": "Sample family tree · space for a description", "Rodzinne fotografie": "Family photographs", "Fotografie i rodzinne powiązania": "Photographs and family connections", "Ślady w archiwach": "Traces in the archives", "Źródła wykorzystane w badaniach": "Sources used in the research", "Odkryj trzy rodzinne historie.": "Discover three family stories.", "Każda rodzina ma własną opowieść. Wybierz jedną z przykładowych historii, aby zobaczyć jej drzewo genealogiczne i poznać wybrane osoby.": "Every family has its own story. Choose one of the sample stories to explore its family tree and meet selected family members.", "Zobacz historię →": "Explore the story →", "Rody Chwalików, Rojków, Kapciaków, Korblów i Obcowskich": "The Chwalik, Rojek, Kapciak, Korbl, and Obcowski families", "Pacanów, Beszowa, Szczebrzusz i inne": "A family's story across the years · 3 generations", "Od najstarszych zapisów po współczesność": "History, migrations, and family memories · 4 generations", "Wybrana historia": "Selected story", "Chwalikowie i rody skoligacone": "The Chwalik family and related families", "Historia rodzin Chwalików i rodów z nimi skoligaconych.": "The history of the Chwalik family and its related families.", "Anna Nowak 1928–2004 · prababcia": "Anna Nowak 1928–2004 · great-grandmother", "Jan Nowak 1925–1998 · pradziadek": "Jan Nowak 1925–1998 · great-grandfather", "Maria Nowak 1952– · babcia": "Maria Nowak 1952– · grandmother", "Piotr Nowak 1949–2012 · dziadek": "Piotr Nowak 1949–2012 · grandfather", "Tomasz Nowak 1978– · rodzic": "Tomasz Nowak 1978– · parent", "Aleksander Nowak 2005– · współczesność": "Aleksander Nowak 2005– · present day", "Przykładowe dane i nazwiska są fikcyjne. Każda prezentacja może zawierać opis osób, fotografie, dokumenty i źródła.": "Sample data and names are fictional. Each presentation may include biographies, photographs, documents, and sources.", "Historia mojej rodziny.": "My family history.", "Tutaj opowiesz o własnym rodzie. Możesz dodać nazwiska, miejscowości, rodzinne legendy, fotografie, skany dokumentów i historie konkretnych osób. Warto oddzielać potwierdzone fakty od przekazów rodzinnych.": "This is where you can tell your own family's story. Add names, places, family legends, photographs, scanned documents, and stories about specific people. It is worth distinguishing confirmed facts from family accounts.", "Najstarsze znane pokolenie": "The earliest known generation", "Wpisz imiona, nazwiska, przybliżone daty oraz miejscowości, w których żyli najstarsi znani przodkowie.": "Enter the names, approximate dates, and places where your earliest known ancestors lived.", "Losy rodziny": "The family's journey", "Opisz przeprowadzki, zawody, ważne wydarzenia i okoliczności, które wpłynęły na losy rodziny.": "Describe moves, occupations, important events, and circumstances that shaped your family's story.", "Pamięć, którą przekazujemy": "The memories we pass on", "Dodaj wspomnienia bliskich i wyjaśnij, dlaczego postanowiłeś zachować historię rodziny.": "Add memories from relatives and explain why you decided to preserve your family's history.", "Miejsca, ludzie i wydarzenia.": "Places, people, and events.", "Nie tylko własne korzenie tworzą historię. W tej części będę przybliżać niezwykłe miejsca, zapomniane wydarzenia i losy ludzi, których życie pozostawiło ślad w przeszłości.": "Our own roots are not the only part of history. This section will explore remarkable places, forgotten events, and the lives of people who left their mark on the past.", "Opowieści o miejscach": "Stories of places", "Historie miast, wsi, dzielnic, dawnych majątków i budynków. Jak wyglądały kiedyś i jakie tajemnice kryją ich dzieje?": "Stories of towns, villages, neighbourhoods, historic estates, and buildings. What did they look like in the past, and what secrets do their histories hold?", "Losy niezwykłych ludzi": "Remarkable lives", "Biografie osób znanych i zapomnianych – ich codzienność, dokonania, wybory oraz wpływ na lokalną i rodzinną historię.": "Biographies of well-known and forgotten people: their daily lives, achievements, choices, and influence on local and family history.", "Wydarzenia z przeszłości": "Events from the past", "Ciekawostki i opowieści o wydarzeniach, które zmieniały życie mieszkańców, rodzin i całych regionów.": "Facts and stories about events that changed the lives of residents, families, and entire regions.", "Kącik historyczny": "History corner", "Każde miejsce ma swoją opowieść.": "Every place has a story.", "W tym miejscu będą pojawiać się kolejne artykuły, krótkie historie, archiwalne fotografie i ciekawostki. Możesz tu publikować zarówno własne odkrycia, jak i opowieści oparte na źródłach historycznych.": "New articles, short stories, archival photographs, and interesting facts will appear here. You can share your own discoveries as well as stories based on historical sources.", "Od czego zaczyna się Twoja historia?": "Where does your story begin?", "Napisz, co wiesz o swoich przodkach i czego chciałbyś się dowiedzieć. Wspólnie ustalimy możliwy zakres poszukiwań.": "Tell me what you know about your ancestors and what you would like to discover. Together, we will define the scope of the research.", "E-mail:": "Email:", "Obszar badań:": "Research area:", "uzupełnij-adres@email.pl": "add-your-email@email.com", "uzupełnij region lub obszar poszukiwań": "add a region or research area", "Imię i nazwisko": "Full name", "Adres e-mail": "Email address", "Czego dotyczy zapytanie?": "What is your enquiry about?", "Poszukiwanie przodków": "Ancestral research", "Historia rodziny": "Family history", "Odczytanie dokumentów": "Document transcription", "Inne": "Other", "Wiadomość": "Message", "Napisz kilka słów o swojej rodzinie i celu poszukiwań...": "Tell me a little about your family and the purpose of your research...", "Formularz otworzy program pocztowy z przygotowaną wiadomością. Przed publikacją strony wpisz swój prawidłowy adres e-mail.": "The form will open your email app with a prepared message. Enter your correct email address before publishing the website.", "Przygotuj wiadomość": "Prepare message", "Wróć na górę ↑": "Back to top ↑", "ODKRYWAJ KORZENIE. OCALAJ RODZINNE OPOWIEŚCI.": "DISCOVER YOUR ROOTS. PRESERVE YOUR FAMILY STORIES."};
