@@ -351,19 +351,19 @@
 <p>Nie tylko własne korzenie tworzą historię. W tej części będę przybliżać niezwykłe miejsca, zapomniane wydarzenia i losy ludzi, których życie pozostawiło ślad w przeszłości.</p>
 </div>
 <div class="cards">
-<a class="service-card article-card" href="artykuly/czlowiek-za-oceanem.html">
+<a class="service-card article-card" data-pl-href="artykuly/czlowiek-za-oceanem.html" data-en-href="artykuly/czlowiek-za-oceanem-en.html" href="artykuly/czlowiek-za-oceanem.html">
 <div class="service-icon">01</div>
 <h3>Człowiek, który zostawił Polskę za oceanem</h3>
 <p>Historia Michała Obcowskiego i jego drogi z Polski do Stanów Zjednoczonych.</p>
 <span class="article-link">Czytaj artykuł →</span>
 </a>
-<a class="service-card article-card" href="artykuly/wywod-przodkow-heleny-gornicz.html">
+<a class="service-card article-card" data-pl-href="artykuly/wywod-przodkow-heleny-gornicz.html" data-en-href="artykuly/wywod-przodkow-heleny-gornicz-en.html" href="artykuly/wywod-przodkow-heleny-gornicz.html">
 <div class="service-icon">02</div>
 <h3>Wywód przodków dla Heleny z d. Górnicz</h3>
 <p>Opracowanie genealogiczne oparte na aktach i zapisach z Pacanowa, Beszowa i okolic.</p>
 <span class="article-link">Czytaj artykuł →</span>
 </a>
-<a class="service-card article-card" href="artykuly/zaginiony-swiat-huty-pieniackiej.html">
+<a class="service-card article-card" data-pl-href="artykuly/zaginiony-swiat-huty-pieniackiej.html" data-en-href="artykuly/zaginiony-swiat-huty-pieniackiej-en.html" href="artykuly/zaginiony-swiat-huty-pieniackiej.html">
 <div class="service-icon">03</div>
 <h3>Zaginiony świat Huty Pieniackiej. Historia wsi i rodu Kowalczykowskich</h3>
 <p>Historia dawnej wsi i jednej z gałęzi rodu Kowalczykowskich.</p>
@@ -508,6 +508,23 @@
  "Rodzina Zielińskich":"The Zieliński family",
  "Od najstarszych zapisów po współczesność":"History, migrations and family memories · 4 generations"
  });
+ Object.assign(translations, {
+ "01 / HISTORIA":"01 / FAMILY STORY",
+ "02 / HISTORIA":"02 / FAMILY STORY",
+ "03 / HISTORIA":"03 / FAMILY STORY",
+ "Tablica przodków Heleny Januszewskiej":"Ancestral Chart of Helena Januszewska",
+ "Wywód przodków z linią wiodącą Kowalczykowskich":"Ancestral Lineage of the Kowalczykowski Family",
+ "Otwórz drzewo →":"View family tree →",
+ "Pacanów, Beszowa, Szczebrzusz i inne":"Pacanów, Beszowa, Szczebrzusz and beyond",
+ "Od najstarszych zapisów po współczesność":"From the earliest records to the present day",
+ "Człowiek, który zostawił Polskę za oceanem":"The Man Who Left Poland Behind and Crossed the Ocean",
+ "Historia Michała Obcowskiego i jego drogi z Polski do Stanów Zjednoczonych.":"The story of Michał Obcowski and his journey from Poland to the United States.",
+ "Wywód przodków dla Heleny z d. Górnicz":"The Ancestry of Helena (née Górnicz)",
+ "Opracowanie genealogiczne oparte na aktach i zapisach z Pacanowa, Beszowa i okolic.":"A genealogical study based on records from Pacanów, Beszowa and the surrounding area.",
+ "Zaginiony świat Huty Pieniackiej. Historia wsi i rodu Kowalczykowskich":"The Lost World of Huta Pieniacka: The Village and the Kowalczykowski Family",
+ "Historia dawnej wsi i jednej z gałęzi rodu Kowalczykowskich.":"The history of a village that has disappeared and one branch of the Kowalczykowski family.",
+ "Czytaj artykuł →":"Read the article →"
+ });
  const originalText = new Map();
  const originalAttrs = new Map();
  const buttons = [...document.querySelectorAll('.lang-btn')];
@@ -543,6 +560,7 @@
      }
    }
    buttons.forEach(b=>{const active=b.dataset.lang===lang;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+   document.querySelectorAll('[data-pl-href][data-en-href]').forEach(link=>{link.href=en?link.dataset.enHref:link.dataset.plHref;});
    document.documentElement.lang=lang;
    document.documentElement.style.setProperty('--intro-art-caption',en?'"A story passed down through generations"':'"Historia zapisana w pokoleniach"');
    document.title=en?'Ancestria | Genealogy and family histories':'Ancestria | Genealogia i historie rodzin';
